@@ -1,9 +1,11 @@
 class Product:
+    CATEGORY_LIST = ['Electronics', 'Food', 'Games']
+
     def __init__(self, name, price, quantity, category):
-        self.__name = name
-        self.__price = price
-        self.__quantity = quantity
-        self.__category = category
+        self.name = name
+        self.price = price
+        self.quantity = quantity
+        self.category = category
 
     @property
     def name(self):
@@ -45,16 +47,21 @@ class Product:
     @category.setter
     def category(self, value):
         if not value:
-            raise ValueError('категорія не може бути порожньою') 
+            raise ValueError('категорія не може бути порожньою')
+
+        if value in self.CATEGORY_LIST: 
+            self.__category = value
+        else:
+            raise ValueError(f'Категорії немає у списку категорій. Список: {", ".join(self.CATEGORY_LIST)}.') 
 
     def increase_stock(self, amount):
-        if amount < 0:
+        if amount <= 0:
             raise ValueError("кількість не може бути від'ємною")
 
         self.quantity += amount
 
     def decrease_stock(self, amount):
-        if amount < 0:
+        if amount <= 0:
             raise ValueError("кількість не може бути від'ємною")
 
         if amount > self.quantity:
@@ -69,12 +76,21 @@ class Product:
         return f"Назва: {self.name}, Ціна: {self.price}, Кількість: {self.quantity}, Категорія: {self.category}"
 
     def __eq__(self, other_product):
+        if not isinstance(other_product, Product):
+            raise ValueError("об'єкт Product може проводити операції лише з об'єктом Product")
+
         return self.name == other_product.name and self.category == other_product.category
 
     def __lt__(self, other_product):
+        if not isinstance(other_product, Product):
+            raise ValueError("об'єкт Product може проводити операції лише з об'єктом Product")
+                
         return self.price < other_product.price
 
     def __add__(self, other_product):
+        if not isinstance(other_product, Product):
+            raise ValueError("об'єкт Product може проводити операції лише з об'єктом Product")
+
         self.quantity += other_product.quantity
         return self.quantity
 
@@ -83,8 +99,8 @@ class Product:
         self.quantity *= other
         return self.quantity
 
-prod1 = Product('prod1', 20, 37, 'gadgets')
-prod2 = Product('prod2', 38, 59, 'candies')
+prod1 = Product('prod1', 20, 37, 'Games')
+prod2 = Product('prod2', 38, 59, 'Food')
 
 
 print('=== Збільшення запасів ===')
@@ -103,5 +119,8 @@ print(str(prod1))
 print(str(prod2))
 print(f'{prod1.name} == {prod2.name} це {prod1 == prod2}')
 print(f'{prod1.name} < {prod2.name} це {prod1 < prod2}')
+
 print(f'{prod1.name} + {prod2.name} це {prod1 + prod2}')
+print(str(prod1))
 print(f'{prod1.name} * 3 це {prod1 * 3}')
+print(str(prod1))

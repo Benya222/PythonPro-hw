@@ -8,6 +8,9 @@ class BankAccount:
     def get_balance(self):
         return self.__balance
 
+    def _set_balance(self, amount):
+        self.__balance = amount
+
     def deposit(self, amount):
         if amount <= 0:
             return (False, 'Сума менша або дорівнює нулю')
@@ -46,9 +49,15 @@ class BankAccount:
         return f"Власник: {self.owner}, Номер рахунку: {self.account_number}, Поточний баланс: {self.__balance}"
 
     def __eq__(self, other_acc):
+        if not isinstance(other_acc, BankAccount):
+            raise ValueError("об'єкт BankAccount можна порівнювати лише з об'єктом BankAccount") 
+
         return self.account_number == other_acc.account_number
 
     def __lt__(self, other):
+        if not isinstance(other, BankAccount):
+            raise ValueError("об'єкт BankAccount можна порівнювати лише з об'єктом BankAccount")
+        
         return self.__balance < other.get_balance()
 
     def __enter__(self):
@@ -68,7 +77,7 @@ class SavingAccount(BankAccount):
 
     def add_interest(self):
         balance = self.get_balance()
-        adding_amount = (balance * self.interest_rate) - balance
+        adding_amount = (balance * self.interest_rate) / 100
         self.deposit(adding_amount)
         return (True, 'success')
 
@@ -82,16 +91,15 @@ class BusinessAccount(BankAccount):
         self.credit_limit = credit_limit
 
     def withdraw(self, amount):
-        if amount > self.credit_limit:
-            remaining_amount = amount - self.credit_limit
-            withdrawing = super().withdraw(remaining_amount)
-            if withdrawing[0]:
-                self.credit_limit = 0
-                return withdrawing
-            else:
-                return (False, 'Не вистачає грошей як у кредитного ліміту так і на особистому рахунку')
-            
-        self.credit_limit -= amount
+        full_balance = self.get_balance() + self.credit_limit
+
+        if amount > full_balance:
+            return (False, 'Не вистачає грошей')
+
+
+        current_balance = self.get_balance() - amount
+        self._set_balance(current_balance)
+        
         return (True, 'success')
 
     def __str__(self):
@@ -106,7 +114,7 @@ class BusinessAccount(BankAccount):
 bank_acc1 = BankAccount('bank1', 1)
 bank_acc2 = BankAccount('bank2', 2)
 
-saving_acc1 = SavingAccount('saving1', 3, 1.3)
+saving_acc1 = SavingAccount('saving1', 3, 5)
 saving_acc1.deposit(10000)
 
 business_acc1 = BusinessAccount('business1', 4, 4500)

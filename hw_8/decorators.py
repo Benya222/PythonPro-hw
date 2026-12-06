@@ -1,5 +1,3 @@
-from payment import BasicPayment
-
 class PaymentDecorator:
     def __init__(self, payment):
         self.payment = payment
@@ -62,22 +60,8 @@ class NotificationDecorator(PaymentDecorator):
 
     def process(self):
         processing = self.payment.process()
-        print(f'Знятно {processing} грн')
+        print(f'Знятно {processing} грн (повідомлення)')
         return processing
 
 
 
-payment = BasicPayment(1000)
-
-result = NotificationDecorator(
-    LoggingDecorator(
-        InsuranceDecorator(
-            TaxDecorator(
-                CommissionDecorator(payment)
-                )
-            )
-        )
-    )
-
-print(result.get_description())
-result.get_amount()

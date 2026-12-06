@@ -1,9 +1,9 @@
-from descriptors import PositiveNumber, EmailChecker, NotEmptyChecker
+from descriptors import AgeChecker, EmailChecker, NotEmptyChecker
 
 class Person:
     name = NotEmptyChecker()
     lastname = NotEmptyChecker()
-    age = PositiveNumber()
+    age = AgeChecker()
     email = EmailChecker()
 
     def __init__(self, name, lastname, age, email):

@@ -1,8 +1,8 @@
 from person import Person
-from descriptors import PositiveNumber
+from descriptors import HourlyRateChecker, ScoreChecker
 
 class Student(Person):
-    avg_score = PositiveNumber()
+    avg_score = ScoreChecker()
 
     def __init__(self, name, lastname, age, email, group_number, courses, avg_score):
         super().__init__(name, lastname, age, email)
@@ -20,7 +20,7 @@ class Student(Person):
         return  self.avg_score < other.avg_score
 
 class Teacher(Person):
-    hourly_rate = PositiveNumber()
+    hourly_rate = HourlyRateChecker()
 
     def __init__(self, name, lastname, age, email, specialization, experience, hourly_rate):
         super().__init__(name, lastname, age, email)

@@ -5,9 +5,9 @@ class SalesAnalytics:
 
     completed_sales = 0
     total_revenue = 0
-    average_check = round(total_revenue / completed_sales if completed_sales and total_revenue else 0, 2)
+    average_check = 0
     most_popular_product = None
-    highest_revenue_category = max(category_revenue, key= category_revenue.get) if category_revenue else None
+    highest_revenue_category = 0
     top_5_products = []
 
     

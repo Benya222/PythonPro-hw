@@ -1,4 +1,6 @@
-class PaymentDecorator:
+from payment import Payment
+
+class PaymentDecorator(Payment):
     def __init__(self, payment):
         self.payment = payment
 

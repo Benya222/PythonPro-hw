@@ -1,0 +1,101 @@
+id,product,category,quantity,price,status
+1,Laptop,Electronics,2,1000.00,completed
+2,Mouse,Electronics,5,25.50,completed
+3,Keyboard,Electronics,3,75.00,pending
+4,Monitor,Electronics,1,250.00,cancelled
+5,Desk,Furniture,2,180.00,completed
+6,Chair,Furniture,4,95.00,completed
+7,Headphones,Electronics,2,59.99,pending
+8,Smartphone,Electronics,1,899.00,completed
+9,Tablet,Electronics,3,320.00,completed
+10,Webcam,Electronics,2,45.00,cancelled
+11,Notebook,Stationery,10,3.50,completed
+12,Pen,Stationery,20,1.20,completed
+13,Backpack,Accessories,3,45.00,pending
+14,Water Bottle,Accessories,5,12.99,completed
+15,Lamp,Furniture,2,35.00,completed
+16,Bookshelf,Furniture,1,120.00,pending
+17,Printer,Electronics,1,199.00,completed
+18,USB Drive,Electronics,8,9.99,completed
+19,External HDD,Electronics,2,89.00,cancelled
+20,SSD,Electronics,3,110.00,completed
+21,T-Shirt,Clothing,5,19.99,completed
+22,Jeans,Clothing,2,49.99,pending
+23,Jacket,Clothing,1,89.99,completed
+24,Sneakers,Footwear,2,75.00,completed
+25,Socks,Clothing,10,5.00,cancelled
+26,Watch,Accessories,1,150.00,completed
+27,Sunglasses,Accessories,3,29.99,pending
+28,Wallet,Accessories,2,24.50,completed
+29,Belt,Accessories,4,15.00,completed
+30,Cap,Clothing,3,18.00,cancelled
+31,Coffee Maker,Appliances,1,79.99,completed
+32,Microwave,Appliances,2,129.00,completed
+33,Blender,Appliances,1,55.00,pending
+34,Toaster,Appliances,3,32.50,completed
+35,Vacuum Cleaner,Appliances,1,210.00,completed
+36,Air Conditioner,Appliances,1,450.00,cancelled
+37,Refrigerator,Appliances,1,850.00,completed
+38,Washing Machine,Appliances,1,620.00,pending
+39,Electric Kettle,Appliances,4,25.00,completed
+40,Iron,Appliances,2,39.99,completed
+41,Football,Sports,3,22.00,completed
+42,Basketball,Sports,2,28.00,pending
+43,Tennis Racket,Sports,1,85.00,completed
+44,Yoga Mat,Sports,4,19.50,completed
+45,Dumbbells,Sports,2,45.00,cancelled
+46,Bicycle,Sports,1,350.00,completed
+47,Skateboard,Sports,2,65.00,pending
+48,Jump Rope,Sports,5,8.99,completed
+49,Running Shoes,Footwear,2,95.00,completed
+50,Sports Bag,Accessories,3,39.00,cancelled
+51,Face Cream,Cosmetics,4,18.99,completed
+52,Shampoo,Cosmetics,6,7.50,completed
+53,Perfume,Cosmetics,2,65.00,pending
+54,Toothbrush,Personal Care,5,4.99,completed
+55,Hair Dryer,Appliances,1,49.99,completed
+56,Hair Straightener,Appliances,2,39.00,cancelled
+57,Hand Soap,Personal Care,8,3.50,completed
+58,Body Lotion,Cosmetics,3,12.00,pending
+59,Makeup Kit,Cosmetics,1,55.00,completed
+60,Electric Shaver,Personal Care,2,75.00,completed
+61,Cookbook,Books,3,18.00,completed
+62,Novel,Books,5,12.99,pending
+63,Dictionary,Books,2,25.00,completed
+64,Programming Book,Books,1,45.00,completed
+65,Magazine,Books,4,6.50,cancelled
+66,Office Chair,Furniture,2,220.00,completed
+67,Office Table,Furniture,1,175.00,pending
+68,Whiteboard,Stationery,2,65.00,completed
+69,Markers,Stationery,10,2.50,completed
+70,Printer Paper,Stationery,5,6.99,cancelled
+71,Smart TV,Electronics,1,750.00,completed
+72,Game Console,Electronics,2,499.00,pending
+73,Wireless Speaker,Electronics,3,85.00,completed
+74,Microphone,Electronics,1,120.00,completed
+75,Router,Electronics,2,69.99,cancelled
+76,Power Bank,Electronics,4,29.99,completed
+77,Phone Case,Accessories,6,12.00,completed
+78,Screen Protector,Accessories,10,5.99,pending
+79,Smart Watch,Electronics,2,199.00,completed
+80,HDMI Cable,Electronics,5,8.50,completed
+81,Coffee Table,Furniture,1,140.00,completed
+82,Sofa,Furniture,1,890.00,pending
+83,Dining Table,Furniture,1,450.00,completed
+84,Pillow,Home Goods,4,15.00,completed
+85,Blanket,Home Goods,3,29.99,cancelled
+86,Curtains,Home Goods,2,39.00,completed
+87,Wall Clock,Home Goods,2,22.50,pending
+88,Carpet,Home Goods,1,160.00,completed
+89,Flower Vase,Home Goods,3,18.00,completed
+90,Picture Frame,Home Goods,5,9.99,cancelled
+91,Dog Food,Pet Supplies,4,35.00,completed
+92,Cat Toy,Pet Supplies,6,7.99,pending
+93,Pet Bed,Pet Supplies,2,45.00,completed
+94,Water Bowl,Pet Supplies,3,12.50,completed
+95,Dog Leash,Pet Supplies,2,14.99,cancelled
+96,Camping Tent,Outdoor,1,180.00,completed
+97,Sleeping Bag,Outdoor,2,65.00,pending
+98,Flashlight,Outdoor,4,15.00,completed
+99,Travel Mug,Accessories,5,19.99,completed
+100,Suitcase,Travel,1,110.00,completed

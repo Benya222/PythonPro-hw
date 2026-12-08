@@ -24,5 +24,5 @@ class BasicPayment(Payment):
         return 'Звичайна оплата'
 
     def process(self):
-        return self.amount
+        return "Платіж оброблено"
 

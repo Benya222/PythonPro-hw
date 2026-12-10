@@ -1,0 +1,84 @@
+Why We Need Data Contracts
+With today's rise of agentic AI, well-discoverable and processable business data has become the cornerstone of any company's journey towards a data-driven business. 
+In large companies, this valuable data is created at various places within the company, with different teams being most knowledgeable about a particular topic. 
+Therefore, creating valuable analytics or data applications is usually about pulling data together from various sources to connect them meaningfully. 
+In this process of combining data from many sources, trust in the data becomes a major factor.
+
+Imagine Alex, a data engineer at a multinational insurance company, building a customer insights application that predicts the likelihood of customers 
+buying additional insurance products. In the company's data warehouse, Alex found a dataset that seems to contain most of the information needed to make this prediction, 
+but Alex has several questions:
+
+Does the dataset have all the information I need and in what form?
+Does the data contain the information and have the meaning that I think it does?
+Is it connected to other datasets? If so, which?
+How fresh and complete is the data, and of what quality?
+Can I rely on its structure remaining stable so my application won't break in the future?
+Am I allowed to process the data for my purpose, for example under the GDPR?
+Do I have to apply special precautions, for example for personal data, when processing the data or resharing the results?
+With whom may I share the resulting predictions?
+The questions above can be categorized in various ways, but they show that the matter of trust is not only about whether Alex 
+can trust the source of the data (in terms of quality, reliability, legal issues) but also whether the recipients of the results are trustworthy to take care of the data.
+
+Data contracts are a way to answer these questions not just once, but to ensure the trustworthy processing of data continuously.
+
+A Simple Example Data Contract
+In its simplest form, a data contract is a description of the shape of the data that a data provider is offering, e.g., a schema. 
+Here is an excerpt of what the description of the dataset that Alex found could look like. 
+We will illustrate all the examples using the Open Data Contract Standard (ODCS) as it is the de facto industry standard 
+governed by the Bitol project at the Linux Foundation (rated Adopt in the Thoughtworks Technology Radar).
+
+apiVersion: "v3.2.0"
+kind: "DataContract"
+id: "customers"
+name: "Customers"
+version: "1.0.0"
+status: "active"
+
+schema:
+  - name: "customers"
+    physicalType: "TABLE"
+    description: "All customers holding a life insurance policy since 2020-01-01"
+    properties:
+      - name: "customer_id"
+        logicalType: "string"
+        primaryKey: true
+      - name: "customer_name"
+        businessName: "Customer Name"
+        logicalType: "string"
+        physicalType: "VARCHAR(100)"
+        examples:
+          - "Alex Doe"
+        classification: "restricted"
+Seeing this simple data contract, most likely rendered as a page in the company's data marketplace rather than as raw YAML, 
+Alex already has a much better idea whether the data will be sufficient for implementing the prediction. 
+But Alex is wondering when the data was last updated and if the declared fields will consistently contain correct data. 
+In ODCS, there are specific elements to describe the quality of the data through quality rules as well as service levels that specify runtime behavior over time. 
+Here is how the data contract can be extended to address these issues:
+
+schema:
+  - name: "customers"
+    properties:
+      - name: "customer_name"
+        quality:
+          - type: "sql"
+            description: "Expect less than 1% empty name fields"
+            query: |
+              SELECT AVG(
+                CASE
+                  WHEN customer_name IS NULL
+                    OR TRIM(customer_name) = ''
+                  THEN 1
+                  ELSE 0
+                END
+              )
+              FROM customers
+            mustBeLessThan: 0.01
+slaProperties:
+  - property: "freshness"
+    value: 24
+    unit: "hours"
+    element: "customers.last_updated_at"
+    description: "Within 24 hours of the last update"
+Seeing these guarantees, Alex has much more confidence that building an application based on this dataset will be sustainable and not fall apart at the next update 
+of the dataset: the active status and the 1.0.0 version indicate that this is a stable and maintained dataset; the quality and SLA descriptions allow for processing 
+the data reliably. And actual trust comes when these guarantees are verified automatically.

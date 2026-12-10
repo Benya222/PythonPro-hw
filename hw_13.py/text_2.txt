@@ -1,0 +1,125 @@
+What Does This Mean for AI Agents?
+Now imagine that Alex is not a human but an AI agent. A human who distrusts data hesitates, or asks the people who own it. 
+An agent does neither: as Pramod Sadalage and Prem Chandrasekaran put it in Making Your Data Ready for Agentic AI, 
+agents treat every value as truth. Where a lack of trust slows humans down, it makes agents produce confidently wrong results, 
+and humans in turn stop trusting agents to work with data on their own. Data contracts break that loop by giving agents the explicit metadata they would otherwise have to guess.
+
+An agent has the same questions Alex had, on every task, and nobody to ask. A data contract answers them in a form 
+the agent can act on: published to a marketplace that agents can search, it makes the data discoverable in the first place; its schema 
+and semantics tell the agent how to query and join the data correctly; its quality rules and service levels tell it how far to trust the result; 
+and its terms of use tell it what it is allowed to do. That is why agentic use cases, from chatting with your data to generating whole data pipelines, 
+are becoming one of the main reasons to adopt data contracts.
+
+What's in a Data Contract
+Before we look at the individual sections, it helps to understand what characterizes a data contract in the first place. A data contract is:
+
+Machine-readable. A data contract is a structured document, typically YAML, not prose buried in a wiki. Tools, pipelines, 
+and AI agents can parse it and act on it directly, without a human having to translate it first.
+Verifiable. Its promises are concrete enough to be checked against the actual data. A quality rule such as “less than 1% empty names” is not 
+an aspiration but an assertion that tooling can evaluate and either pass or fail.
+Versioned. A data contract carries a version and evolves under a clear scheme, so consumers can tell a harmless change from a breaking one, 
+and providers can phase new versions in and old ones out gracefully.
+Provider-driven. It is published one-sidedly by the party that produces the data and knows it best. 
+They own the promises they make, which shifts responsibility for the interface to where the knowledge sits and where the promises can be kept or broken.
+Consumer-oriented. Even though the provider writes it, it is written for the consumer: it captures the schema, semantics, 
+quality guarantees, and terms of use a consumer needs to decide whether the data fits their purpose and to rely on it over time.
+The source of truth for metadata. It is the authoritative description of the dataset. Catalogs, marketplaces, documentation, 
+and agents all draw from it, rather than each maintaining their own divergent copy.
+Such a data contract is typically defined using the Open Data Contract Standard.
+
+Open Data Contract Standard
+The Open Data Contract Standard (ODCS) defines a YAML format for specifying data contracts in a standardized way. 
+You've already seen a short example of that YAML in the introduction of this article. The Open Data Contract Standard is part of the Bitol project, 
+a graduate project of the Linux Foundation, and thereby part of a family of metadata standards. The specification of the Open Data Contract Standard 
+is publicly available on GitHub, where it has over 1000 stars. The standard comes with a JSON schema to help validate YAML files in terms of standard compliance.
+
+Figure 1: The sections of the Open Data Contract Standard v3.2
+The Open Data Contract Standard comprises many different categories of metadata, which we will cover shortly using example code snippets for each part based on ODCS 3.2, 
+the latest version at the time of writing. An interactive, step-by-step walkthrough of the same sections is available on datacontract.com.
+
+apiVersion: "v3.2.0"
+kind: "DataContract"
+id: "customers"
+name: "Customers"
+version: "1.0.0"
+status: "active"
+Every data contract starts with its fundamentals: the version of the standard, unique identifier, name, data contract version number, and status. 
+This metadata identifies the contract and enables versioning as well as lifecycle.
+
+Schema and Data Quality
+schema:
+  - name: "customers"
+    physicalType: "TABLE"
+    description: "All customers holding a life insurance policy since 2020-01-01"
+    properties:
+      - name: "customer_id"
+        logicalType: "string"
+        primaryKey: true
+      - name: "customer_name"
+        businessName: "Customer Name"
+        logicalType: "string"
+        physicalType: "VARCHAR(100)"
+        required: true
+        examples:
+          - "Alex Doe"
+        classification: "restricted"
+        tags:
+          - "pii:true"
+      - name: "annual_premium"
+        logicalType: "integer"
+        physicalType: "INTEGER"
+        description: "Annual premium in cents"
+        required: true
+        logicalTypeOptions:
+          minimum: 0
+      - name: "customer_status"
+        logicalType: "string"
+        physicalType: "TEXT"
+        examples:
+          - "active"
+      - name: "last_updated_at"
+        logicalType: "date"
+        physicalType: "TIMESTAMP"
+        description: "Timestamp of the last update to the customer record"
+The schema defines the structure and semantics of your data. In our example that is a table with its columns, but the same structure describes the messages of a Kafka topic, 
+files in an object store, or the payload of an API. Each column includes technical details, business semantics, and governance attributes. For example, 
+that the annual premium is stored in cents as an integer, following the company's convention on how to handle monetary values. You can also define relationships 
+like foreign keys between columns and tables within the data contract.
+
+schema:
+  - name: "customers"
+    quality:
+      - type: "sql"
+        description: "Expect more than 100K rows"
+        query: "select count(*) from customers"
+        mustBeGreaterThan: 100000
+    properties:
+      - name: "customer_name"
+        quality:
+          - type: "sql"
+            description: "Expect less than 1% empty name fields"
+            query: |
+              SELECT AVG(
+                CASE
+                  WHEN customer_name IS NULL
+                    OR TRIM(customer_name) = ''
+                  THEN 1
+                  ELSE 0
+                END
+              )
+              FROM customers
+            mustBeLessThan: 0.01
+      - name: "customer_status"
+        quality:
+          - type: "library"
+            description: "Only valid customer statuses"
+            metric: "invalidValues"
+            arguments:
+              validValues:
+                - "active"
+                - "lapsed"
+                - "cancelled"
+            mustBe: 0
+Data quality rules ensure that data meets expectations. You can define checks like valid value constraints, row count thresholds, 
+custom SQL validation logic, or even simply a quality rule in textual form. Thresholds can be absolute, like a minimum row count, or relative, 
+like at most 1% empty names. Those checks can be automatically verified with the right tooling.

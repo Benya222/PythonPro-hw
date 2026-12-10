@@ -1,0 +1,119 @@
+Ownership and Support Channels
+team:
+  name: "customer-data"
+  members:
+    - username: "carola@example.com"
+      name: "Carola Doe"
+      role: "Owner"
+
+support:
+  - channel: "#customer-data-support"
+    tool: "slack"
+    url: "https://example.slack.com/archives/C123456789"
+Ownership is central to data contracts. The team defines who owns and maintains the data contract, including its members with their roles. 
+Add support channels to specify how data consumers can reach out to the owners. That reachable responsibility is critical in building trust in data.
+
+Terms of Use and SLAs
+description:
+  purpose: "Provides customer master data for analytics and reporting"
+  usage: "Used by analytics team for customer insights and cross-sell prediction"
+  limitations: "Contains only customers with an active policy"
+  authoritativeDefinitions:
+    - url: "https://example.com/policies/gdpr-compliance"
+      type: "businessDefinition"
+      description: "GDPR compliance policy for handling customer data"
+The terms of use help data consumers understand what they can and cannot do with the data, establishing clear governance boundaries. 
+The standard lets you define the purpose, usage guidelines, and limitations for your data, as well as point to external policies such as privacy policies or license agreements.
+
+slaProperties:
+  - property: "retention"
+    value: 5
+    unit: "year"
+    description: "Data will be deleted after 5 years"
+  - property: "freshness"
+    value: 24
+    unit: "hours"
+    element: "customers.last_updated_at"
+    description: "Within 24 hours of the last update"
+Service Level Agreements define guarantees such as freshness of the data, data retention, or latency. 
+Each one is stated so that it can be measured: the freshness promise above is checked against last_updated_at every time the contract is tested, 
+and a breach alerts the owning team.
+
+Location of the Data
+servers:
+  - server: "production"
+    type: "snowflake"
+    environment: "prod"
+    account: "insurance-corp"
+    database: "prod_lifeinsurance"
+    schema: "dp_customers_v1"
+Servers specify where the data actually lives. They include the connection details to access the data, excluding any credentials. 
+The standard supports specifying basically any system that can hold data directly: data platforms and databases such as Snowflake, Databricks, BigQuery, 
+Oracle, and Postgres, event streams such as Kafka, Kinesis, or Pub/Sub, files on S3, or even CSV files on an SFTP server, and many others. It also provides the fallback 
+to a custom server type if a system is not supported.
+
+For an event stream, the server entry names the cluster and the message format, and the schema describes the topic:
+
+servers:
+  - server: "production"
+    type: "kafka"
+    environment: "prod"
+    host: "kafka.example.com:9092"
+    format: "avro"
+
+schema:
+  - name: "customer_events"
+    physicalType: "topic"
+Roles & Security
+roles:
+  - role: "customers_reader"
+    access: "read"
+    description: "Read access to all customer data"
+Roles describe how consumers get access to the data. Each role names an IAM role on the data platform, such as a Snowflake role, 
+and the kind of access it grants. Providers often define several roles, for example one that includes personal data and one that doesn't. 
+The contract doesn't list who holds a role; that is decided per consumer when an access request is approved, as we'll see in the section on data marketplaces.
+
+AI Context
+context:
+  instructions: >
+    Use this data for analytics on life insurance customers.
+    Annual premiums are stored in cents; divide by 100 before
+    reporting amounts.
+  constraints:
+    - constraint: >
+        Do not use this data to make decisions about individual
+        customers, such as pricing a policy or assessing a claim.
+  verifiedStatements:
+    - question: "How many active customers do we have?"
+      answer: |
+        SELECT COUNT(*)
+        FROM customers
+        WHERE customer_status = 'active'
+The AI context is guidance written specifically for AI agents. The instructions act like a system prompt for the dataset, 
+for example telling an agent that premiums are stored in cents. The constraints state what an agent must not do with the data. 
+And the verified statements pair common business questions with a query the provider has checked, so an agent can reuse a correct answer instead of guessing one.
+
+Pricing the Use of Data
+The price can express an internal charge that reflects the value of the data. In practice, it is usually left empty or passes on what accessing 
+the data actually costs on the platform, as in this example: 10 USD per terabyte scanned.
+
+price:
+  priceAmount: 10
+  priceCurrency: "USD"
+  priceUnit: "per TB scanned"
+Built-in Extensibility
+As every company is different, the standard has two built-in mechanisms to extend it. Custom properties, available on every level, 
+carry metadata the standard does not know, such as the legal entity that provides the data, or a reference to a platform manifest that drives infrastructure provisioning. 
+Vendors use the same mechanism to add functionality on top. Authoritative definitions link the contract, or any element in it, to something defined elsewhere, 
+including other open standards: in the example below, the OpenAPI specification of a REST API that serves the same data. Our advice remains: 
+prefer the official standard properties, and keep custom ones to a minimum.
+
+customProperties:
+  - property: "legalEntity"
+    value: "Insurance Corp AG"
+    description: "Legal entity that owns and provides this data"
+
+authoritativeDefinitions:
+  - url: "https://example.com/apis/customers/openapi.yaml"
+    type: "openapi"
+    description: "OpenAPI specification of the REST API serving this data"
